@@ -358,3 +358,13 @@ section{position:relative}
 /* review fix: align clock digits with RTL captions */
 .clock__col .digits{justify-content:flex-end}
 .tag--ar{direction:rtl;font-family:var(--f-display,Lalezar),sans-serif;font-size:1.15rem}
+
+/* fix 2026-12-10: digits overflowed into the next column on wide screens; size them from the column width */
+.clock__col{container-type:inline-size}
+.clock__col .digits{font-size:min(5.6rem,11cqi);max-width:100%}
+.clock__cap{white-space:nowrap}
+@media(min-width:820px){.clock__in{grid-template-columns:1fr;gap:20px}}
+/* the box itself used to jump up 35% and fade, so mid-flip it looked broken and hit the caption; flash in place instead */
+.digits span.flip{animation:flip2 .3s steps(3,end)}
+@keyframes flip2{0%{opacity:.45}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.digits span.flip{animation:none}}
